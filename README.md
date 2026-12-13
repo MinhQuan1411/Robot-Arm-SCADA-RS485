@@ -12,6 +12,35 @@ Bên cạnh chức năng điều khiển, hệ thống sử dụng hai cảm bi�
 
 Dự án hướng tới xây dựng một mô hình điều khiển robot có kiến trúc phân tầng giữa giao diện SCADA, giao thức truyền thông công nghiệp và bộ điều khiển nhúng, giúp người vận hành có thể điều khiển, giám sát và phân tích hoạt động của robot trên cùng một giao diện.
 
+## 🎬 Video demo
+
+[![Video demo Robot Arm SCADA – Modbus RTU RS-485](media/Video_RS485_thumb.jpg)](media/Video_RS485.mp4)
+
+▶️ **Xem video:** [`media/Video_RS485.mp4`](media/Video_RS485.mp4). Bấm vào ảnh hoặc liên kết, rồi chọn *View raw* nếu trình duyệt không tự phát.
+
+| Thông số | Giá trị |
+|---|---|
+| Thời lượng | 1 phút 22 giây (82 s) |
+| Độ phân giải | 1280 × 720, 30 fps |
+| Dung lượng | 22,2 MB |
+| Bối cảnh | Laptop chạy giao diện **Robot Arm SCADA** (Streamlit), phía sau là cánh tay robot 5-DOF + gripper thật, ESP32 và module USB–RS485 trên bàn |
+
+**Nội dung theo mốc thời gian**
+
+| Thời điểm | Diễn biến trong video | Chức năng liên quan |
+|---|---|---|
+| 0:00 – 0:10 | Giao diện SCADA đã kết nối cổng COM. Khối *Live overview* hiện truyền thông **ONLINE**, trạng thái robot **IDLE** và thời gian chạy (uptime). | [3.3 Modbus RTU qua RS-485](#33-giao-tiếp-công-nghiệp-modbus-rtu-qua-rs-485), [3.5 Dashboard](#35-web-based-scada-dashboard) |
+| 0:10 – 0:50 | Người vận hành kéo các thanh trượt **J1 Base, J2 Shoulder, J3 Elbow, J4 Wrist Roll, J5 Wrist Pitch, Gripper**. Cánh tay thật quay đế, nâng hạ vai và khuỷu, xoay cổ tay rồi duỗi thẳng theo đúng lệnh. Bảng *Trạng thái vận hành* cập nhật **góc – đích – PWM (µs)** của từng khớp, số lệnh hợp lệ và số lệnh lỗi. | [3.1 Điều khiển cánh tay](#31-điều-khiển-cánh-tay-robot), [Bước 3–5](#5-nguyên-lý-hoạt-động-của-hệ-thống) (FC16 → ESP32 → nội suy) |
+| 0:50 – 1:10 | Chuyển sang tab **Xu hướng telemetry** (*PWM & rung*). Biểu đồ **PWM servo** cho thấy các bậc thay đổi độ rộng xung của 6 khớp. Biểu đồ **cường độ rung tương đối (xung/s)** có các đỉnh trùng với lúc robot chuyển động. Thẻ **SW-420 đế · tổng xung 1244 – Đang rung** và **SW-420 cổ tay · 0 – Bình thường**. Có banner nhắc **E-STOP** khi cần dừng khẩn cấp. | [3.4 Giám sát rung SW-420](#34-giám-sát-cảm-biến-rung-sw-420) |
+| 1:10 – 1:22 | Quay cận màn hình: thanh trượt khớp, nhật ký telemetry, khung Modbus gần nhất và cảnh báo ở thanh bên. | [3.6 Ghi nhật ký](#36-ghi-nhật-ký-và-lưu-trữ-dữ-liệu) |
+
+**Video chứng minh:**
+- Lệnh từ SCADA đi qua **Modbus RTU (RS-485)** tới ESP32 và làm servo chuyển động thật.
+- Telemetry (góc, PWM, trạng thái, rung) được đọc ngược về và vẽ theo thời gian thực.
+- Cảm biến rung SW-420 ở đế phát hiện rung khi robot chuyển động, còn cảm biến ở cổ tay thì không.
+
+> Repo đang để **private**: chỉ tài khoản có quyền truy cập mới xem được video.
+
 ## 2. Mục tiêu dự án
 
 - Xây dựng hệ thống điều khiển cánh tay robot 5-DOF và cơ cấu Gripper bằng ESP32.
