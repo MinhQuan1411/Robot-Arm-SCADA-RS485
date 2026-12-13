@@ -2,12 +2,12 @@
 
 ## 👥 Sinh viên thực hiện
 
-| STT | Họ và tên |
-|:-:|---|
-| 1 | Lại Đỗ Minh Quân |
-| 2 | Nguyễn Vũ Thanh |
-| 3 | Hồ Ấn Triệu |
-| 4 | Nguyễn Thị Thủy Tiên |
+| STT | Họ và tên | GitHub |
+|:-:|---|---|
+| 1 | Lại Đỗ Minh Quân | [@MinhQuan1411](https://github.com/MinhQuan1411) |
+| 2 | Nguyễn Vũ Thanh | [@JustStarbon112](https://github.com/JustStarbon112) |
+| 3 | Hồ Ấn Triệu | [@HoAnTrieu](https://github.com/HoAnTrieu) |
+| 4 | Nguyễn Thị Thủy Tiên | [@ohgum998-max](https://github.com/ohgum998-max) |
 
 ## 1. Giới thiệu dự án
 
@@ -216,48 +216,65 @@ Hệ thống được chia thành hai thành phần chính:
 
 ```mermaid
 flowchart TB
-    USER["Operator / User"]
+    USER["👤 Operator / User"]
 
-    subgraph MASTER["SCADA MASTER - LAPTOP"]
-        UI["Streamlit SCADA Dashboard"]
-        IK["Inverse Kinematics"]
-        MM["ModbusManager"]
-        LOG["CSV Data Logger"]
-        VIS["Monitoring & Visualization"]
+    subgraph MASTER["💻 SCADA MASTER – LAPTOP"]
+        UI["🖥️ Streamlit SCADA Dashboard"]
+        IK["📐 Inverse Kinematics"]
+        MM["🔌 ModbusManager<br/>FC16 ghi lệnh · FC04 đọc trạng thái"]
+        LOG["💾 CSV Data Logger"]
+        VIS["📊 Monitoring & Visualization"]
     end
 
-    subgraph COMM["COMMUNICATION LAYER"]
-        USB["USB - RS485 Converter"]
-        BUS["RS485 Differential Bus"]
+    subgraph COMM["📡 COMMUNICATION LAYER – Modbus RTU 115200 8N1"]
+        USB["USB ⇄ RS485 Converter"]
+        BUS["RS485 Differential Bus (A/B)"]
         XY["XY-485 Auto Direction"]
     end
 
-    subgraph SLAVE["EMBEDDED CONTROLLER - ESP32"]
-        MODBUS["Modbus RTU Slave ID 1"]
-        FW["Motion Control & Interpolation"]
+    subgraph SLAVE["🎛️ EMBEDDED CONTROLLER – ESP32"]
+        MODBUS["Modbus RTU Slave ID 1<br/>UART2 RX16 / TX17"]
         REG["Holding / Input Registers"]
-        WATCH["Communication Watchdog"]
-        SENS["SW-420 Sensors"]
-        SERVO["6 Servo Channels"]
+        FW["Motion Control<br/>nội suy cosin"]
+        WATCH["⏱️ Watchdog 2 s → HOLD"]
+        SENS["📳 2 × SW-420<br/>GPIO32 / GPIO33"]
+        SERVO["⚙️ 6 Servo Channels · 50 Hz"]
     end
 
     USER <--> UI
     UI <--> IK
     UI <--> MM
-    MM <--> USB
+    MM <-->|"RTU frame"| USB
     USB <--> BUS
     BUS <--> XY
     XY <--> MODBUS
     MODBUS <--> REG
     REG <--> FW
-    FW <--> SERVO
+    FW --> SERVO
     SENS --> FW
     WATCH --> FW
-    REG --> MM
     MM --> VIS
     MM --> LOG
     VIS --> UI
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    classDef ctrl fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef comm fill:#FFF8E1,stroke:#F9A825,stroke-width:2px,color:#E65100
+    classDef proc fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#311B92
+    classDef store fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#006064
+    classDef out fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C
+    class USER,SENS input
+    class UI,IK,MM,VIS proc
+    class LOG,REG store
+    class USB,BUS,XY,MODBUS comm
+    class FW,WATCH ctrl
+    class SERVO out
+    style MASTER fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+    style COMM fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+    style SLAVE fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
 ```
+
+<sub>🟦 Đầu vào / cảm biến · 🟩 Vi điều khiển / bộ điều khiển · 🟨 Truyền thông · 🟪 Xử lý / AI · 🩵 Lưu trữ / Cloud · 🟥 Đầu ra / cơ cấu chấp hành</sub>
 
 ## 5. Nguyên lý hoạt động của hệ thống
 
