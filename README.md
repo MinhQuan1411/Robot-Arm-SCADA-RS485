@@ -14,9 +14,13 @@ Dự án hướng tới xây dựng một mô hình điều khiển robot có ki
 
 ## 🎬 Video demo
 
-[![Video demo Robot Arm SCADA – Modbus RTU RS-485](media/Video_RS485_thumb.jpg)](media/Video_RS485.mp4)
+| Video | Nội dung |
+|---|---|
+| [▶ Video_RS485.mp4](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485/releases/download/v1.0/Video_RS485.mp4) | Điều khiển và giám sát cánh tay robot qua SCADA Modbus RTU RS-485 (82 giây, 22 MB) |
 
-▶️ **Xem video:** [`media/Video_RS485.mp4`](media/Video_RS485.mp4). Bấm vào ảnh hoặc liên kết, rồi chọn *View raw* nếu trình duyệt không tự phát.
+Video được lưu ở mục [Releases v1.0](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485/releases/tag/v1.0) để repo git không bị nặng.
+
+[![Video demo Robot Arm SCADA – Modbus RTU RS-485](media/Video_RS485_thumb.jpg)](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485/releases/download/v1.0/Video_RS485.mp4)
 
 | Thông số | Giá trị |
 |---|---|
@@ -38,8 +42,6 @@ Dự án hướng tới xây dựng một mô hình điều khiển robot có ki
 - Lệnh từ SCADA đi qua **Modbus RTU (RS-485)** tới ESP32 và làm servo chuyển động thật.
 - Telemetry (góc, PWM, trạng thái, rung) được đọc ngược về và vẽ theo thời gian thực.
 - Cảm biến rung SW-420 ở đế phát hiện rung khi robot chuyển động, còn cảm biến ở cổ tay thì không.
-
-> Repo đang để **private**: chỉ tài khoản có quyền truy cập mới xem được video.
 
 ## 2. Mục tiêu dự án
 
