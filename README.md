@@ -1,5 +1,14 @@
 # Robot Arm SCADA – Modbus RTU over RS-485
 
+## 👥 Sinh viên thực hiện
+
+| STT | Họ và tên |
+|:-:|---|
+| 1 | Lại Đỗ Minh Quân |
+| 2 | Nguyễn Vũ Thanh |
+| 3 | Hồ Ấn Triệu |
+| 4 | Nguyễn Thị Thủy Tiên |
+
 ## 1. Giới thiệu dự án
 
 **Robot Arm SCADA** là dự án nghiên cứu và phát triển hệ thống giám sát, điều khiển cánh tay robot thông qua giao thức truyền thông công nghiệp Modbus RTU trên nền tảng RS-485.
@@ -683,6 +692,25 @@ Robot_Arm_SCADA_RS485/
 ├── README.md
 └── .gitignore
 ```
+
+## 🔐 Lỗ hổng còn tồn tại & hướng khắc phục (dành cho người tải về sử dụng)
+
+> Đánh giá tĩnh mã nguồn ngày 13/12/2026. Dự án phục vụ **học tập**, chưa được kiểm thử bảo mật để dùng trong môi trường thật. Nếu tải về sử dụng, hãy đọc bảng dưới và khắc phục các mục 🔴 trước khi triển khai.
+
+| # | Lỗ hổng | Vị trí | Mức | Rủi ro | Cách khắc phục |
+|:-:|---|---|:-:|---|---|
+| 1 | Giao diện SCADA điều khiển robot thật nhưng không có đăng nhập | `app.py` + `.streamlit/config.toml` (không đặt `server.address`) | 🔴 Cao | Ai cùng mạng LAN mở Network URL là gửi được lệnh góc/HOME tới cánh tay robot | Chạy `streamlit run app.py --server.address 127.0.0.1`; nếu cần truy cập từ xa thì đặt sau proxy có đăng nhập |
+| 2 | E-STOP chỉ là phần mềm | `app.py` (banner/nút E-STOP), firmware | 🔴 Cao | Treo máy tính/Streamlit hoặc lỗi firmware thì không dừng được servo bằng phần mềm | Lắp nút E-STOP phần cứng cắt nguồn servo, độc lập ESP32 và máy tính |
+| 3 | Modbus RTU không có xác thực | `modbus_manager.py` ⇄ `Code_Robot_SCADA.ino` (Slave ID 1, HR0–HR8) | 🟠 Trung bình | Thiết bị/chương trình nào nối vào bus RS-485 cũng ghi được thanh ghi lệnh | Giữ bus RS-485 nội bộ, không nối chung bus với thiết bị lạ; chỉ một Master mở cổng COM |
+| 4 | Servo vòng hở, chưa giới hạn dòng/va chạm | firmware (đã có giới hạn góc `MIN_POS/MAX_POS`, watchdog 2 s → HOLD) | 🟠 Trung bình | Robot vẫn cố đi tới góc lệnh khi bị kẹt → nóng servo, gãy chi tiết in 3D, nguy hiểm cho tay người | Giữ khoảng cách an toàn khi chạy; thêm cảm biến dòng/encoder và giảm tốc độ mặc định |
+| 5 | `unsafe_allow_html=True` | `app.py` (8 chỗ) | 🟡 Thấp | Hiện chỉ chèn HTML/CSS tĩnh nên an toàn; nếu chèn dữ liệu từ thiết bị/log vào HTML thì có thể bị chèn mã | Không đưa dữ liệu động vào các khối HTML này; dùng `st.text`/`st.metric` cho dữ liệu |
+| 6 | Thư viện chỉ giới hạn theo khoảng phiên bản (`>=…,<…`) | `requirements.txt` | 🟡 Thấp | Bản vá nhỏ mới phát hành có thể đổi hành vi; không tái lập chính xác môi trường đã kiểm thử | Tạo môi trường ảo (`python -m venv .venv`), cài rồi `pip freeze > requirements.lock`; kiểm tra bằng `pip-audit` |
+
+### ✅ Checklist trước khi chạy
+
+- [ ] Chạy SCADA ở `127.0.0.1`.
+- [ ] Lắp E-STOP phần cứng và dọn vùng quét của cánh tay trước khi gửi lệnh.
+- [ ] Chỉ một chương trình mở cổng RS-485 tại một thời điểm.
 
 ## 13. Kết luận
 
